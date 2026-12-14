@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useTheme } from "next-themes";
 import {
   MapPin,
   Mail,
@@ -10,6 +11,8 @@ import {
   Menu,
   Flame,
   Droplets,
+  Sun,
+  Moon,
 } from "lucide-react";
 import {
   Sheet,
@@ -28,6 +31,22 @@ const navLinks = [
   { label: "CONTACT", href: "/contact" },
 ];
 
+function ThemeToggle({ className = "" }: { className?: string }) {
+  const { resolvedTheme, setTheme } = useTheme();
+
+  return (
+    <button
+      type="button"
+      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+      aria-label="Toggle theme"
+      title="Toggle theme (or press D)"
+      className={`flex h-10 w-10 items-center justify-center rounded-full border border-border bg-card text-foreground transition-colors hover:border-primary/50 hover:bg-accent hover:text-primary ${className}`}
+    >
+      <Sun className="hidden h-4 w-4 dark:block" />
+      <Moon className="block h-4 w-4 dark:hidden" />
+    </button>
+  );
+}
 export function Navbar() {
   const [open, setOpen] = React.useState(false);
 
@@ -68,9 +87,10 @@ export function Navbar() {
               href="https://wa.me/447527874539"
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 font-medium text-emerald-400 transition-colors hover:border-emerald-500/60 hover:bg-emerald-500/20"
+              className="flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 font-medium text-emerald-600 transition-colors hover:border-emerald-500/60 hover:bg-emerald-500/20 dark:text-emerald-400"
             >
               <MessageCircle className="h-3.5 w-3.5" />
+              
               <span>WhatsApp Us</span>
             </a>
           </div>
@@ -98,8 +118,8 @@ export function Navbar() {
             </div>
           </Link>
 
-          {/* Desktop Navigation & CTA */}
-          <div className="hidden items-center gap-8 lg:flex">
+          {/* Desktop Navigation, Theme Toggle & CTA */}
+          <div className="hidden items-center gap-6 lg:flex">
             <nav className="flex items-center gap-7">
               {navLinks.map((link) => (
                 <Link
@@ -112,16 +132,22 @@ export function Navbar() {
               ))}
             </nav>
 
-            <Link
-              href="/estimate"
-              className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.98]"
-            >
-              Free Estimate
-            </Link>
+            <div className="flex items-center gap-3">
+              <ThemeToggle />
+
+              <Link
+                href="/estimate"
+                className="rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.98]"
+              >
+                Free Estimate
+              </Link>
+            </div>
           </div>
 
-          {/* Mobile Menu Trigger */}
-          <div className="flex items-center gap-3 lg:hidden">
+          {/* Mobile Actions & Menu Trigger */}
+          <div className="flex items-center gap-2.5 lg:hidden">
+            <ThemeToggle />
+
             <a
               href="tel:07527874539"
               aria-label="Call us"
@@ -183,7 +209,7 @@ export function Navbar() {
                       href="https://wa.me/447527874539"
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 font-medium text-emerald-400"
+                      className="flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 font-medium text-emerald-600 dark:text-emerald-400"
                     >
                       <MessageCircle className="h-4 w-4" />
                       <span>WhatsApp Us</span>
