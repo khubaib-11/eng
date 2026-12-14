@@ -7,7 +7,6 @@ import {
   MapPin,
   Mail,
   Phone,
-  MessageCircle,
   Menu,
   Flame,
   Droplets,
@@ -21,6 +20,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { siteConfig } from "@/lib/site-config";
 
 const navLinks = [
   { label: "HOME", href: "/" },
@@ -59,7 +59,7 @@ export function Navbar() {
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-2">
               <MapPin className="h-3.5 w-3.5 shrink-0 text-primary" />
-              <span>263 Hob Moor Road, Small Heath, Birmingham B10 9JQ</span>
+              <span>{siteConfig.contact.address}</span>
             </div>
 
             <span className="h-3.5 w-px bg-border" aria-hidden="true" />
@@ -76,21 +76,21 @@ export function Navbar() {
           {/* Right: Phone & WhatsApp Pills */}
           <div className="flex items-center gap-3">
             <a
-              href="tel:07527874539"
+              href={siteConfig.contact.phoneHref}
               className="flex items-center gap-2 rounded-full border border-primary/35 bg-primary/10 px-4 py-1.5 font-medium text-foreground transition-colors hover:border-primary/60 hover:bg-primary/20"
             >
               <Phone className="h-3.5 w-3.5 text-primary" />
-              <span>07527 874539</span>
+              <span>{siteConfig.contact.phoneDisplay}</span>
             </a>
 
             <a
-              href="https://wa.me/447527874539"
+              href={siteConfig.contact.whatsappHref}
               target="_blank"
               rel="noopener noreferrer"
               className="flex items-center gap-2 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-1.5 font-medium text-emerald-600 transition-colors hover:border-emerald-500/60 hover:bg-emerald-500/20 dark:text-emerald-400"
             >
-              <MessageCircle className="h-3.5 w-3.5" />
-              
+              {/* <MessageCircle className="h-3.5 w-3.5" /> */}
+              <WhatsAppIcon/>
               <span>WhatsApp Us</span>
             </a>
           </div>
@@ -198,27 +198,28 @@ export function Navbar() {
 
                   <div className="mt-2 flex flex-col gap-3 border-t border-border pt-5 text-xs text-muted-foreground">
                     <a
-                      href="tel:07527874539"
+                      href={siteConfig.contact.phoneHref}
                       className="flex items-center gap-2.5 rounded-full border border-primary/35 bg-primary/10 px-4 py-2.5 font-medium text-foreground"
                     >
                       <Phone className="h-4 w-4 text-primary" />
-                      <span>07527 874539</span>
+                      <span>{siteConfig.contact.phoneDisplay}</span>
                     </a>
 
                     <a
-                      href="https://wa.me/447527874539"
+                      href={siteConfig.contact.whatsappHref}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="flex items-center gap-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 px-4 py-2.5 font-medium text-emerald-600 dark:text-emerald-400"
                     >
-                      <MessageCircle className="h-4 w-4" />
+                      {/* <MessageCircle className="h-4 w-4" /> */}
+                     <WhatsAppIcon/>
                       <span>WhatsApp Us</span>
                     </a>
 
                     <div className="mt-2 flex items-start gap-2.5 px-1">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                       <span>
-                        263 Hob Moor Road, Small Heath, Birmingham B10 9JQ
+                        {siteConfig.contact.address}
                       </span>
                     </div>
 
@@ -238,4 +239,23 @@ export function Navbar() {
       </div>
     </header>
   );
+}
+
+
+function WhatsAppIcon() {
+  return(
+        <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className="h-5 w-5"
+      aria-hidden="true"
+    >
+      <path d="M3 21l1.65-3.8a9 9 0 1 1 3.4 2.9L3 21" />
+      <path d="M9 10a.5.5 0 0 0 1 0V9a.5.5 0 0 0-1 0v1a5 5 0 0 0 5 5h1a.5.5 0 0 0 0-1h-1a.5.5 0 0 0 0 1" />
+    </svg>
+  )
 }

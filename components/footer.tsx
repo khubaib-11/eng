@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Phone, Mail, MapPin, Flame, Droplets } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
 
 export function WhatsAppIcon({ className }: { className?: string }) {
   return (
@@ -92,7 +93,7 @@ const ourServices = [
 const socialLinks = [
   {
     name: "WhatsApp",
-    href: "https://wa.me/447527874539",
+    href: siteConfig.contact.whatsappHref,
     icon: WhatsAppIcon,
   },
   {
@@ -212,28 +213,28 @@ export function Footer() {
             <ul className="mt-5 flex flex-col gap-3.5 text-sm text-muted-foreground">
               <li>
                 <a
-                  href="tel:+447527874539"
+                  href={siteConfig.contact.phoneHref}
                   className="inline-flex items-center gap-2.5 transition-colors hover:text-foreground"
                 >
                   <Phone className="h-4 w-4 shrink-0 text-primary" />
-                  <span>+44 7527 874539</span>
+                  <span>{siteConfig.contact.phoneInternational}</span>
                 </a>
               </li>
 
               <li>
                 <a
-                  href="mailto:info@engheatingandplumbing.co.uk"
+                  href={siteConfig.contact.emailHref}
                   className="inline-flex items-center gap-2.5 break-all transition-colors hover:text-foreground"
                 >
                   <Mail className="h-4 w-4 shrink-0 text-primary" />
-                  <span>info@engheatingandplumbing.co.uk</span>
+                  <span>{siteConfig.contact.email}</span>
                 </a>
               </li>
 
               <li className="flex items-start gap-2.5">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>
-                  263 Hob Moor Road, Small Heath, Birmingham, B10 9JQ
+                  {siteConfig.contact.address}
                 </span>
               </li>
             </ul>
@@ -243,7 +244,7 @@ export function Footer() {
         {/* Bottom Bar: Copyright & Accreditation Pills */}
         <div className="mt-14 flex flex-col items-center justify-between gap-4 border-t border-border pt-7 text-xs text-muted-foreground sm:flex-row">
           <p>
-            &copy; {currentYear} ENG Plumbing &amp; Heating Ltd. All rights
+            &copy; {currentYear} {siteConfig.name}. All rights
             reserved.
           </p>
 

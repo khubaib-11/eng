@@ -1,9 +1,10 @@
+import { siteConfig } from "@/lib/site-config";
 import {
   Phone,
-  MessageCircle,
 
   ArrowUpRight,
 } from "lucide-react";
+import { WhatsAppIcon } from "./footer";
 
 export function EmergencyCtaSection() {
   return (
@@ -50,20 +51,20 @@ export function EmergencyCtaSection() {
                 </div>
 
                 <a
-                  href="tel:+447527874539"
+                  href={siteConfig.contact.phoneHref}
                   className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl bg-primary px-6 text-sm font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.98]"
                 >
                   <Phone className="h-4 w-4" />
-                  <span>Call +44 7527 874539</span>
+                  <span>Call {siteConfig.contact.phoneInternational}</span>
                 </a>
 
                 <a
-                  href="https://wa.me/447527874539"
+                  href={siteConfig.contact.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex h-12 w-full items-center justify-center gap-2.5 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-6 text-sm font-semibold text-emerald-600 transition-all hover:border-emerald-500/50 hover:bg-emerald-500/15 active:scale-[0.98] dark:text-emerald-400"
                 >
-                  <MessageCircle className="h-4 w-4" />
+                  <WhatsAppIcon className="h-6 w-6" />
                   <span>Message on WhatsApp</span>
                   <ArrowUpRight className="h-4 w-4 opacity-75" />
                 </a>

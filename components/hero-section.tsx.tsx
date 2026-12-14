@@ -1,5 +1,7 @@
 import Link from "next/link";
-import { Phone, ArrowRight, Star, MessageCircle } from "lucide-react";
+import { Phone, ArrowRight, Star,  } from "lucide-react";
+import { siteConfig } from "@/lib/site-config";
+import { WhatsAppIcon } from "./footer";
 
 export function HeroSection() {
   return (
@@ -55,7 +57,7 @@ export function HeroSection() {
           {/* Primary & Secondary CTAs */}
           <div className="mt-8 flex flex-wrap items-center gap-4">
             <a
-              href="tel:+447527874539"
+              href={siteConfig.contact.phoneHref}
               className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-primary px-7 text-sm font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.98]"
             >
               <Phone className="h-4 w-4" />
@@ -103,13 +105,14 @@ export function HeroSection() {
 
       {/* Floating WhatsApp Button */}
       <a
-        href="https://wa.me/447527874539"
+        href={siteConfig.contact.whatsappHref}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Chat with us on WhatsApp"
         className="fixed right-6 bottom-6 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition-transform hover:scale-105 active:scale-95"
       >
-        <MessageCircle className="h-7 w-7 fill-current" />
+        {/* <MessageCircle className="h-7 w-7 fill-current" /> */}
+        <WhatsAppIcon className="w-8 h-8"/>
       </a>
     </section>
   );
