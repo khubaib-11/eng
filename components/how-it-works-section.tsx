@@ -1,3 +1,4 @@
+import { siteConfig } from "@/lib/site-config";
 import {
   Phone,
   FileText,
@@ -108,7 +109,7 @@ export function HowItWorksSection() {
         {/* Bottom Centered CTA Pill */}
         <div className="mt-14 flex justify-center">
           <a
-            href="tel:+447527 874539"
+            href={siteConfig.contact.phoneHref}
             className="inline-flex h-12 items-center justify-center gap-2.5 rounded-full bg-primary px-8 text-sm font-semibold text-primary-foreground shadow-xs transition-all hover:bg-primary/90 active:scale-[0.98]"
           >
             <Phone className="h-4 w-4" />

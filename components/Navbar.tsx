@@ -149,7 +149,7 @@ export function Navbar() {
             <ThemeToggle />
 
             <a
-              href="tel:07527874539"
+              href={siteConfig.contact.phoneHref}
               aria-label="Call us"
               className="flex h-10 w-10 items-center justify-center rounded-full border border-primary/35 bg-primary/10 text-primary"
             >
